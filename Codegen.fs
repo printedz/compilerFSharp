@@ -102,8 +102,7 @@ let private genFunctionIR (func: IRFunction) =
 
     let mutable sawReturn = false
     for inst in func.Body do
-        if not sawReturn then
-            match inst with
+        match inst with
             | Mov (src, dst) ->
                 let srcText = formatOperand src pseudoOffsets
                 let dstText = formatOperand dst pseudoOffsets
@@ -179,8 +178,6 @@ let private genFunctionIR (func: IRFunction) =
                 sb.AppendLine("    movq %rbp, %rsp") |> ignore
                 sb.AppendLine("    popq %rbp") |> ignore
                 sb.AppendLine("    ret") |> ignore
-                if isLinux then
-                    sb.AppendLine(".section .note.GNU-stack,\"\",@progbits") |> ignore
                 sawReturn <- true
 
     if not sawReturn then
@@ -188,8 +185,9 @@ let private genFunctionIR (func: IRFunction) =
         sb.AppendLine("    movq %rbp, %rsp") |> ignore
         sb.AppendLine("    popq %rbp") |> ignore
         sb.AppendLine("    ret") |> ignore
-        if isLinux then
-            sb.AppendLine(".section .note.GNU-stack,\"\",@progbits") |> ignore
+
+    if isLinux then
+        sb.AppendLine(".section .note.GNU-stack,\"\",@progbits") |> ignore
 
     sb.ToString()
 
