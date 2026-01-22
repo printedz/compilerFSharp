@@ -42,3 +42,16 @@ _main:
     movq %rbp, %rsp
     popq %rbp
     ret
+    jmp .LL1
+.LL0:
+    movl $1, -40(%rbp)
+    negl -40(%rbp)
+    movl -40(%rbp), %eax
+    movq %rbp, %rsp
+    popq %rbp
+    ret
+.LL1:
+    movl $0, %eax
+    movq %rbp, %rsp
+    popq %rbp
+    ret
